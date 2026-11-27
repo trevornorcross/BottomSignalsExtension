@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Bottom Signals — TaoStats Owner Labels",
+  "description": "Labels wallet lists on TaoStats with your Bottom Signals /owner tags, pulled privately from your own StackBot (Loki).",
+  "version": "0.1.0",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://taostats.io/*",
+    "https://www.taostats.io/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Bottom Signals owner labels",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://taostats.io/*",
+        "https://www.taostats.io/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

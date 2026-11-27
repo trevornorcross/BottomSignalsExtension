@@ -1,0 +1,11 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+
+# Build artifacts (if you ever zip the extension for distribution)
+*.zip
+dist/
+
+# Local notes
+.env

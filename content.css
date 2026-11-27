@@ -1,0 +1,58 @@
+/* The injected owner badge. Tuned to sit natively next to TaoStats' truncated
+   addresses — a compact blue pill like TaoStats' own tag chips. Tweak the
+   variables below to restyle every pill at once. */
+
+:root {
+  --bs-pill-bg: #2457d6;          /* pill background */
+  --bs-pill-fg: #eaf1ff;          /* pill text */
+  --bs-pill-border: #4071e8;      /* subtle 1px edge */
+  --bs-pill-dot: #7aa2ff;         /* the little leading marker */
+  --bs-pill-archived-bg: #3a4466; /* muted slate for archived wallets */
+  --bs-pill-archived-fg: #c3cbe0;
+}
+
+.bs-owner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 0 6px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--bs-pill-bg);
+  color: var(--bs-pill-fg);
+  border: 1px solid var(--bs-pill-border);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  white-space: nowrap;
+  cursor: default;
+  /* Keep the host page's font but never inherit a huge/odd size. */
+  font-family: inherit;
+  text-transform: none;
+  box-shadow: none;
+}
+
+/* A small leading dot so it reads as an added badge, distinct from TaoStats'
+   own tag chips. */
+.bs-owner-pill::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--bs-pill-dot);
+  flex: 0 0 auto;
+}
+
+.bs-owner-pill--archived {
+  background: var(--bs-pill-archived-bg);
+  color: var(--bs-pill-archived-fg);
+  border-color: transparent;
+  font-weight: 500;
+}
+
+.bs-owner-pill--archived::before {
+  background: var(--bs-pill-archived-fg);
+  opacity: 0.6;
+}

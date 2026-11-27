@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bottom Signals</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; width: 260px; padding: 14px;
+      background: #161c2b; color: #e8edf7;
+      font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    h1 { font-size: 14px; margin: 0 0 10px; display: flex; align-items: center; gap: 6px; }
+    .logo { color: #2f6fed; }
+    .line { display: flex; justify-content: space-between; margin: 4px 0; }
+    .muted { color: #9aa6be; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .ok { background: #2fbf71; } .err { background: #e5604d; } .warn { background: #e0a53a; }
+    .row { display: flex; gap: 8px; margin-top: 12px; }
+    button, a.btn {
+      flex: 1; text-align: center; text-decoration: none;
+      padding: 8px; border-radius: 7px; border: 1px solid #27304a;
+      background: #1b2336; color: #e8edf7; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    button.primary { background: #2f6fed; border-color: transparent; color: #fff; }
+    #msg { margin-top: 10px; color: #9aa6be; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1><span class="logo">◆</span> Bottom Signals</h1>
+  <div class="line"><span class="muted">Status</span><span id="state">…</span></div>
+  <div class="line"><span class="muted">Owners</span><span id="owners">—</span></div>
+  <div class="line"><span class="muted">Wallets</span><span id="wallets">—</span></div>
+  <div class="line"><span class="muted">Updated</span><span id="updated">—</span></div>
+  <div id="msg"></div>
+  <div class="row">
+    <button id="refresh" class="primary">Refresh</button>
+    <a class="btn" id="options" href="#">Options</a>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

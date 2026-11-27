@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bottom Signals — Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="card">
+    <h1><span class="logo">◆</span> Bottom Signals — Owner Labels</h1>
+    <p class="lede">
+      Point this at your StackBot (Loki) owners API. DM Loki
+      <code>/extension</code> to get your API URL and token, then paste them here.
+    </p>
+
+    <label for="baseUrl">API URL</label>
+    <input id="baseUrl" type="url" inputmode="url" spellcheck="false"
+           placeholder="https://owners.yourdomain.com" />
+    <p class="hint">The base URL Loki gave you — no <code>/owners.json</code> on the end.</p>
+
+    <label for="token">Token</label>
+    <input id="token" type="password" spellcheck="false" autocomplete="off"
+           placeholder="bsx_…" />
+    <p class="hint">
+      Tied to your Telegram account. <a href="#" id="toggleToken">show</a>
+    </p>
+
+    <div class="row">
+      <button id="save" class="primary">Save &amp; connect</button>
+      <button id="test">Test connection</button>
+    </div>
+
+    <div id="status" class="status" role="status"></div>
+
+    <details class="help">
+      <summary>How this works</summary>
+      <p>
+        The extension fetches your <code>/owner</code> list from your own StackBot
+        over the URL above (behind your private token) and uses it to label wallet
+        addresses on TaoStats. Your labels never go anywhere else. Revoke access
+        any time with <code>/extension revoke</code> in Telegram.
+      </p>
+    </details>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>
