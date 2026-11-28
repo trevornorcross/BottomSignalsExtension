@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Bottom Signals — TaoStats Owner Labels",
   "description": "Labels wallet lists on TaoStats with your Bottom Signals /owner tags, pulled privately from your own StackBot (Loki).",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "permissions": ["storage", "alarms"],
   "host_permissions": [
     "https://taostats.io/*",

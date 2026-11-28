@@ -55,13 +55,38 @@
     return pill;
   }
 
-  // Insert a pill right after `el`, unless one is already there.
-  function placePill(el, info) {
-    const next = el.nextSibling;
-    if (next && next.nodeType === 1 && next.classList && next.classList.contains(PILL_CLASS)) {
-      return false;
-    }
-    el.insertAdjacentElement("afterend", makePill(info));
+  // True if `text` is an address the way TaoStats shows it (truncated 5xx…yyy or
+  // a full ss58) — as opposed to a tag name like "Sheik". Lets us tell the
+  // address link apart from the tag-chip / avatar links that sit next to it and
+  // ALSO point at /account/<addr>.
+  function looksLikeAddress(text) {
+    const t = (text || "").trim();
+    if (!t) return false;
+    if (TRUNC_RE.test(t)) return true;
+    return SS58_RE.test(t) && t.replace(/\s/g, "").length <= 60;
+  }
+
+  // The row (or nearest container) an element belongs to — used to keep one pill
+  // per wallet per row even when the row has several /account links.
+  function rowOf(el) {
+    return (el.closest && el.closest('tr, li, [role="row"]')) || el.parentElement || el;
+  }
+
+  function alreadyLabeled(el, addr) {
+    const row = rowOf(el);
+    return !!(
+      row.querySelector &&
+      row.querySelector("." + PILL_CLASS + '[data-bs-addr="' + addr + '"]')
+    );
+  }
+
+  // Insert one pill right after `el` — but never a second for the same wallet in
+  // the same row (the row may link the address more than once).
+  function placePill(el, info, addr) {
+    if (alreadyLabeled(el, addr)) return false;
+    const pill = makePill(info);
+    pill.setAttribute("data-bs-addr", addr);
+    el.insertAdjacentElement("afterend", pill);
     return true;
   }
 
@@ -72,8 +97,11 @@
       const href = a.getAttribute("href") || "";
       const m = ACCOUNT_HREF_RE.exec(href);
       if (!m) return;
+      // Only the link that DISPLAYS the address, not the tag-chip/avatar links
+      // in the same row that also resolve to /account/<addr>.
+      if (!looksLikeAddress(a.textContent)) return;
       const info = lookupFull(m[1]);
-      if (info) placePill(a, info);
+      if (info) placePill(a, info, m[1]);
     });
   }
 
@@ -85,12 +113,13 @@
     candidates.forEach((el) => {
       if (el.hasAttribute(DONE_ATTR)) return;
       if (el.children.length !== 0) return; // leaf only
+      if (el.closest('a[href*="/account/"]')) return; // handled by labelLinks
       const text = el.textContent || "";
       if (text.length > 80 || text.indexOf("..") === -1) return;
       if (!SS58_RE.test(text) && !/\.{2,}/.test(text)) return;
       el.setAttribute(DONE_ATTR, "1");
       const info = lookupTrunc(text);
-      if (info) placePill(el, info);
+      if (info) placePill(el, info, info.address);
     });
   }
 
